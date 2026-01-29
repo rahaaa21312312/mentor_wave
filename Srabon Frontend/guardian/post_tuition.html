@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Post Tuition - Mentor Wave CUET</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="dashboard-layout">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h2>🎓 Mentor Wave</h2>
+            <button class="sidebar-toggle" id="sidebarToggle">✕</button>
+        </div>
+
+        <div class="sidebar-user">
+            <div class="user-avatar">G</div>
+            <div class="user-info">
+                <h3 id="userName">Loading...</h3>
+                <p id="userRole">Guardian</p>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="nav-item">
+                <span class="nav-icon">📊</span>
+                <span>Dashboard</span>
+            </a>
+            <a href="post_tuition.html" class="nav-item active">
+                <span class="nav-icon">➕</span>
+                <span>Post Tuition</span>
+            </a>
+            <a href="#" class="nav-item" id="myPostsLink">
+                <span class="nav-icon">📝</span>
+                <span>My Posts</span>
+            </a>
+            <a href="#" class="nav-item" id="messagesLink">
+                <span class="nav-icon">💬</span>
+                <span>Messages</span>
+                <span class="badge">5</span>
+            </a>
+            <a href="#" class="nav-item" id="logoutLink">
+                <span class="nav-icon">🚪</span>
+                <span>Logout</span>
+            </a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Top Bar -->
+        <header class="topbar">
+            <button class="menu-btn" id="menuBtn">☰</button>
+            <h1 class="page-title">Post New Tuition</h1>
+            <div class="topbar-actions">
+                <a href="dashboard.html" class="btn btn-secondary btn-sm">Cancel</a>
+            </div>
+        </header>
+
+        <!-- Post Tuition Form -->
+        <div class="dashboard-content">
+            <div class="form-container">
+                <div class="form-card">
+                    <div class="form-header">
+                        <h2>Create Tuition Post</h2>
+                        <p>Fill in the details to find the perfect tutor</p>
+                    </div>
+
+                    <form id="postTuitionForm">
+                        <!-- Basic Information -->
+                        <div class="form-section">
+                            <h3 class="form-section-title">Basic Information</h3>
+
+                            <div class="form-group">
+                                <label for="tuitionTitle">Tuition Title *</label>
+                                <input 
+                                    type="text" 
+                                    id="tuitionTitle" 
+                                    name="title"
+                                    placeholder="e.g., Mathematics Tutor Needed for Class 10"
+                                    required
+                                >
+                                <small class="form-hint">A clear, descriptive title helps attract the right tutors</small>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="studentClass">Class *</label>
+                                    <select id="studentClass" name="class" required>
+                                        <option value="">Select Class</option>
+                                        <option value="6">Class 6</option>
+                                        <option value="7">Class 7</option>
+                                        <option value="8">Class 8</option>
+                                        <option value="9">Class 9</option>
+                                        <option value="10">Class 10</option>
+                                        <option value="11">HSC 1st Year</option>
+                                        <option value="12">HSC 2nd Year</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="medium">Medium *</label>
+                                    <select id="medium" name="medium" required>
+                                        <option value="">Select Medium</option>
+                                        <option value="bangla">Bangla Medium</option>
+                                        <option value="english">English Medium</option>
+                                        <option value="english-version">English Version</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Subjects Required *</label>
+                                <div class="checkbox-grid">
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" name="subjects" value="mathematics">
+                                        <span>Mathematics</span>
+                                    </label>
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" name="subjects" value="physics">
+                                        <span>Physics</span>
+                                    </label>
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" name="subjects" value="chemistry">
+                                        <span>Chemistry</span>
+                                    </label>
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" name="subjects" value="biology">
+                                        <span>Biology</span>
+                                    </label>
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" name="subjects" value="english">
+                                        <span>English</span>
+                                    </label>
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" name="subjects" value="bangla">
+                                        <span>Bangla</span>
+                                    </label>
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" name="subjects" value="ict">
+                                        <span>ICT</span>
+                                    </label>
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" name="subjects" value="higher-math">
+                                        <span>Higher Math</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Schedule & Compensation -->
+                        <div class="form-section">
+                            <h3 class="form-section-title">Schedule & Compensation</h3>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="daysPerWeek">Days Per Week *</label>
+                                    <select id="daysPerWeek" name="days" required>
+                                        <option value="">Select</option>
+                                        <option value="2">2 days</option>
+                                        <option value="3">3 days</option>
+                                        <option value="4">4 days</option>
+                                        <option value="5">5 days</option>
+                                        <option value="6">6 days</option>
+                                        <option value="7">7 days</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="hoursPerDay">Hours Per Day *</label>
+                                    <select id="hoursPerDay" name="hours" required>
+                                        <option value="">Select</option>
+                                        <option value="1">1 hour</option>
+                                        <option value="1.5">1.5 hours</option>
+                                        <option value="2">2 hours</option>
+                                        <option value="2.5">2.5 hours</option>
+                                        <option value="3">3 hours</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="salary">Salary (Per Month) *</label>
+                                    <input 
+                                        type="number" 
+                                        id="salary" 
+                                        name="salary"
+                                        placeholder="e.g., 8000"
+                                        min="0"
+                                        step="500"
+                                        required
+                                    >
+                                    <small class="form-hint">Amount in BDT (৳)</small>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="tutorGender">Tutor Gender Preference</label>
+                                    <select id="tutorGender" name="tutorGender">
+                                        <option value="">No Preference</option>
+                                        <option value="male">Male</option>
+                                        <option value="female">Female</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Location -->
+                        <div class="form-section">
+                            <h3 class="form-section-title">Location</h3>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="area">Area/Locality *</label>
+                                    <input 
+                                        type="text" 
+                                        id="area" 
+                                        name="area"
+                                        placeholder="e.g., Nasirabad"
+                                        required
+                                    >
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="city">City *</label>
+                                    <input 
+                                        type="text" 
+                                        id="city" 
+                                        name="city"
+                                        value="Chittagong"
+                                        required
+                                    >
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="fullAddress">Full Address</label>
+                                <textarea 
+                                    id="fullAddress" 
+                                    name="address"
+                                    rows="2"
+                                    placeholder="Optional: Provide detailed address for confirmed tutors"
+                                ></textarea>
+                                <small class="form-hint">This will only be shared after confirmation</small>
+                            </div>
+                        </div>
+
+                        <!-- Additional Details -->
+                        <div class="form-section">
+                            <h3 class="form-section-title">Additional Details</h3>
+
+                            <div class="form-group">
+                                <label for="description">Job Description *</label>
+                                <textarea 
+                                    id="description" 
+                                    name="description"
+                                    rows="5"
+                                    placeholder="Describe your requirements, student's current level, specific areas of focus, etc."
+                                    required
+                                ></textarea>
+                                <small class="form-hint">Provide clear details to help tutors understand your needs</small>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="preferredTime">Preferred Time Slots</label>
+                                <input 
+                                    type="text" 
+                                    id="preferredTime" 
+                                    name="preferredTime"
+                                    placeholder="e.g., Evening 5-7 PM or Morning 8-10 AM"
+                                >
+                            </div>
+
+                            <div class="form-group">
+                                <label>Additional Requirements</label>
+                                <div class="checkbox-grid">
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" name="requirements" value="experienced">
+                                        <span>Previous teaching experience required</span>
+                                    </label>
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" name="requirements" value="verification">
+                                        <span>Must show student ID during interview</span>
+                                    </label>
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" name="requirements" value="materials">
+                                        <span>Should provide study materials</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Submit Buttons -->
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-secondary" onclick="history.back()">Cancel</button>
+                            <button type="reset" class="btn btn-outline">Reset Form</button>
+                            <button type="submit" class="btn btn-primary">Post Tuition</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Info Sidebar -->
+                <aside class="form-sidebar">
+                    <div class="sidebar-card">
+                        <h3>💡 Tips for Better Results</h3>
+                        <ul class="tips-list">
+                            <li>Write a clear and descriptive title</li>
+                            <li>Be specific about subjects and requirements</li>
+                            <li>Mention student's current performance level</li>
+                            <li>Set a realistic salary based on class and subjects</li>
+                            <li>Specify preferred time slots for better matching</li>
+                        </ul>
+                    </div>
+
+                    <div class="sidebar-card">
+                        <h3>📊 Average Rates</h3>
+                        <div class="rate-list">
+                            <div class="rate-item">
+                                <span>Class 6-8</span>
+                                <strong>৳4,000-6,000</strong>
+                            </div>
+                            <div class="rate-item">
+                                <span>Class 9-10</span>
+                                <strong>৳6,000-9,000</strong>
+                            </div>
+                            <div class="rate-item">
+                                <span>HSC</span>
+                                <strong>৳8,000-12,000</strong>
+                            </div>
+                        </div>
+                        <small>*Per month for 3-4 days/week</small>
+                    </div>
+
+                    <div class="sidebar-card">
+                        <h3>✓ What Happens Next?</h3>
+                        <ol class="steps-list">
+                            <li>Your post will be reviewed (usually within 2 hours)</li>
+                            <li>Verified tutors will see your requirement</li>
+                            <li>Interested tutors will contact you</li>
+                            <li>Review tutor profiles and select the best fit</li>
+                        </ol>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </main>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

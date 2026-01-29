@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Browse Tuitions - Mentor Wave CUET</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="dashboard-layout">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h2>🎓 Mentor Wave</h2>
+            <button class="sidebar-toggle" id="sidebarToggle">✕</button>
+        </div>
+
+        <div class="sidebar-user">
+            <div class="user-avatar">T</div>
+            <div class="user-info">
+                <h3 id="userName">Loading...</h3>
+                <p id="userRole">Tutor</p>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="nav-item">
+                <span class="nav-icon">📊</span>
+                <span>Dashboard</span>
+            </a>
+            <a href="browse.html" class="nav-item active">
+                <span class="nav-icon">🔍</span>
+                <span>Browse Tuitions</span>
+            </a>
+            <a href="profile.html" class="nav-item">
+                <span class="nav-icon">👤</span>
+                <span>My Profile</span>
+            </a>
+            <a href="#" class="nav-item" id="messagesLink">
+                <span class="nav-icon">💬</span>
+                <span>Messages</span>
+                <span class="badge">3</span>
+            </a>
+            <a href="#" class="nav-item" id="logoutLink">
+                <span class="nav-icon">🚪</span>
+                <span>Logout</span>
+            </a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Top Bar -->
+        <header class="topbar">
+            <button class="menu-btn" id="menuBtn">☰</button>
+            <h1 class="page-title">Browse Tuitions</h1>
+            <div class="topbar-actions">
+                <button class="icon-btn" title="Notifications">
+                    🔔
+                    <span class="notification-badge">2</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Browse Content -->
+        <div class="dashboard-content">
+            <div class="browse-layout">
+                <!-- Filter Sidebar -->
+                <aside class="filter-panel">
+                    <div class="filter-header">
+                        <h3>Filters</h3>
+                        <button class="btn-link" id="clearFilters">Clear All</button>
+                    </div>
+
+                    <form id="filterForm">
+                        <!-- Class Filter -->
+                        <div class="filter-group">
+                            <label>Class</label>
+                            <select id="classFilter" name="class">
+                                <option value="">All Classes</option>
+                                <option value="6">Class 6</option>
+                                <option value="7">Class 7</option>
+                                <option value="8">Class 8</option>
+                                <option value="9">Class 9</option>
+                                <option value="10">Class 10</option>
+                                <option value="11">HSC 1st Year</option>
+                                <option value="12">HSC 2nd Year</option>
+                            </select>
+                        </div>
+
+                        <!-- Subject Filter -->
+                        <div class="filter-group">
+                            <label>Subject</label>
+                            <select id="subjectFilter" name="subject">
+                                <option value="">All Subjects</option>
+                                <option value="mathematics">Mathematics</option>
+                                <option value="physics">Physics</option>
+                                <option value="chemistry">Chemistry</option>
+                                <option value="biology">Biology</option>
+                                <option value="english">English</option>
+                                <option value="bangla">Bangla</option>
+                                <option value="ict">ICT</option>
+                            </select>
+                        </div>
+
+                        <!-- Location Filter -->
+                        <div class="filter-group">
+                            <label>Location</label>
+                            <input 
+                                type="text" 
+                                id="locationFilter" 
+                                name="location" 
+                                placeholder="Enter area name"
+                            >
+                        </div>
+
+                        <!-- Salary Range -->
+                        <div class="filter-group">
+                            <label>Salary Range (৳)</label>
+                            <div class="range-inputs">
+                                <input 
+                                    type="number" 
+                                    id="minSalary" 
+                                    name="minSalary" 
+                                    placeholder="Min"
+                                    min="0"
+                                >
+                                <span>to</span>
+                                <input 
+                                    type="number" 
+                                    id="maxSalary" 
+                                    name="maxSalary" 
+                                    placeholder="Max"
+                                    min="0"
+                                >
+                            </div>
+                        </div>
+
+                        <!-- Gender Preference -->
+                        <div class="filter-group">
+                            <label>Gender Preference</label>
+                            <select id="genderFilter" name="gender">
+                                <option value="">No Preference</option>
+                                <option value="male">Male Tutor</option>
+                                <option value="female">Female Tutor</option>
+                            </select>
+                        </div>
+
+                        <!-- Days Per Week -->
+                        <div class="filter-group">
+                            <label>Days Per Week</label>
+                            <select id="daysFilter" name="days">
+                                <option value="">Any</option>
+                                <option value="2">2 days</option>
+                                <option value="3">3 days</option>
+                                <option value="4">4 days</option>
+                                <option value="5">5 days</option>
+                                <option value="6">6 days</option>
+                                <option value="7">7 days</option>
+                            </select>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-block">Apply Filters</button>
+                    </form>
+                </aside>
+
+                <!-- Tuition Cards -->
+                <div class="tuition-list">
+                    <!-- Results Header -->
+                    <div class="results-header">
+                        <p><span id="resultCount">24</span> tuitions available</p>
+                        <select id="sortBy" class="sort-select">
+                            <option value="newest">Newest First</option>
+                            <option value="salary-high">Salary: High to Low</option>
+                            <option value="salary-low">Salary: Low to High</option>
+                        </select>
+                    </div>
+
+                    <!-- Tuition Cards Container -->
+                    <div id="tuitionCards" class="tuition-cards">
+                        <!-- Sample Tuition Card 1 -->
+                        <div class="tuition-card" data-class="10" data-subject="mathematics" data-salary="8000">
+                            <div class="tuition-header">
+                                <h3>Mathematics Tutor Needed</h3>
+                                <span class="tuition-badge">New</span>
+                            </div>
+                            <div class="tuition-details">
+                                <div class="detail-item">
+                                    <span class="detail-icon">📚</span>
+                                    <span>Class 10 • Mathematics</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-icon">📍</span>
+                                    <span>Nasirabad, Chittagong</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-icon">💰</span>
+                                    <span>৳8,000/month</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-icon">📅</span>
+                                    <span>4 days/week</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-icon">👤</span>
+                                    <span>Gender: Male Preferred</span>
+                                </div>
+                            </div>
+                            <div class="tuition-description">
+                                <p>Looking for an experienced mathematics tutor for SSC preparation. 
+                                Must be good at explaining concepts clearly.</p>
+                            </div>
+                            <div class="tuition-footer">
+                                <small>Posted 2 hours ago</small>
+                                <button class="btn btn-primary btn-sm interested-btn" data-id="1">
+                                    Show Interest
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Sample Tuition Card 2 -->
+                        <div class="tuition-card" data-class="11" data-subject="physics" data-salary="10000">
+                            <div class="tuition-header">
+                                <h3>Physics Tutor for HSC</h3>
+                                <span class="tuition-badge">Featured</span>
+                            </div>
+                            <div class="tuition-details">
+                                <div class="detail-item">
+                                    <span class="detail-icon">📚</span>
+                                    <span>HSC 1st Year • Physics</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-icon">📍</span>
+                                    <span>Agrabad, Chittagong</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-icon">💰</span>
+                                    <span>৳10,000/month</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-icon">📅</span>
+                                    <span>5 days/week</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-icon">👤</span>
+                                    <span>Gender: No Preference</span>
+                                </div>
+                            </div>
+                            <div class="tuition-description">
+                                <p>Need a dedicated physics tutor for HSC preparation. 
+                                Focus on numerical problem-solving and conceptual understanding.</p>
+                            </div>
+                            <div class="tuition-footer">
+                                <small>Posted 1 day ago</small>
+                                <button class="btn btn-primary btn-sm interested-btn" data-id="2">
+                                    Show Interest
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Sample Tuition Card 3 -->
+                        <div class="tuition-card" data-class="9" data-subject="chemistry" data-salary="7500">
+                            <div class="tuition-header">
+                                <h3>Chemistry & Biology Tutor</h3>
+                            </div>
+                            <div class="tuition-details">
+                                <div class="detail-item">
+                                    <span class="detail-icon">📚</span>
+                                    <span>Class 9 • Chemistry, Biology</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-icon">📍</span>
+                                    <span>Khulshi, Chittagong</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-icon">💰</span>
+                                    <span>৳7,500/month</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-icon">📅</span>
+                                    <span>3 days/week</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-icon">👤</span>
+                                    <span>Gender: Female Preferred</span>
+                                </div>
+                            </div>
+                            <div class="tuition-description">
+                                <p>Seeking a patient tutor for science subjects. 
+                                Student needs help with basic concepts and exam preparation.</p>
+                            </div>
+                            <div class="tuition-footer">
+                                <small>Posted 3 days ago</small>
+                                <button class="btn btn-primary btn-sm interested-btn" data-id="3">
+                                    Show Interest
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Sample Tuition Card 4 -->
+                        <div class="tuition-card" data-class="12" data-subject="mathematics" data-salary="12000">
+                            <div class="tuition-header">
+                                <h3>Higher Mathematics HSC</h3>
+                                <span class="tuition-badge">Urgent</span>
+                            </div>
+                            <div class="tuition-details">
+                                <div class="detail-item">
+                                    <span class="detail-icon">📚</span>
+                                    <span>HSC 2nd Year • Higher Math</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-icon">📍</span>
+                                    <span>Panchlaish, Chittagong</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-icon">💰</span>
+                                    <span>৳12,000/month</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-icon">📅</span>
+                                    <span>6 days/week</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-icon">👤</span>
+                                    <span>Gender: No Preference</span>
+                                </div>
+                            </div>
+                            <div class="tuition-description">
+                                <p>Urgent requirement for higher mathematics tutor. 
+                                Student preparing for university admission tests.</p>
+                            </div>
+                            <div class="tuition-footer">
+                                <small>Posted 5 hours ago</small>
+                                <button class="btn btn-primary btn-sm interested-btn" data-id="4">
+                                    Show Interest
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

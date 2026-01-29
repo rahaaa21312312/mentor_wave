@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guardian Dashboard - Mentor Wave CUET</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="dashboard-layout">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h2>🎓 Mentor Wave</h2>
+            <button class="sidebar-toggle" id="sidebarToggle">✕</button>
+        </div>
+
+        <div class="sidebar-user">
+            <div class="user-avatar">G</div>
+            <div class="user-info">
+                <h3 id="userName">Loading...</h3>
+                <p id="userRole">Guardian</p>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="nav-item active">
+                <span class="nav-icon">📊</span>
+                <span>Dashboard</span>
+            </a>
+            <a href="post_tuition.html" class="nav-item">
+                <span class="nav-icon">➕</span>
+                <span>Post Tuition</span>
+            </a>
+            <a href="#" class="nav-item" id="myPostsLink">
+                <span class="nav-icon">📝</span>
+                <span>My Posts</span>
+            </a>
+            <a href="../messages.html" class="nav-item" id="messagesLink">
+                <span class="nav-icon">💬</span>
+                <span>Messages</span>
+                <span class="badge">5</span>
+            </a>
+            <a href="#" class="nav-item" id="logoutLink">
+                <span class="nav-icon">🚪</span>
+                <span>Logout</span>
+            </a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Top Bar -->
+        <header class="topbar">
+            <button class="menu-btn" id="menuBtn">☰</button>
+            <h1 class="page-title">Dashboard</h1>
+            <div class="topbar-actions">
+                <button class="icon-btn" title="Notifications">
+                    🔔
+                    <span class="notification-badge">3</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Dashboard Content -->
+        <div class="dashboard-content">
+            <!-- Welcome Banner -->
+            <div class="welcome-banner">
+                <h2>Welcome, <span id="welcomeName">Guardian</span>! 👋</h2>
+                <p>Manage your tuition posts and connect with tutors</p>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon blue">📝</div>
+                    <div class="stat-details">
+                        <h3 id="activePostsCount">3</h3>
+                        <p>Active Posts</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon green">👥</div>
+                    <div class="stat-details">
+                        <h3 id="interestedTutorsCount">12</h3>
+                        <p>Interested Tutors</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon orange">💬</div>
+                    <div class="stat-details">
+                        <h3 id="messageCount">5</h3>
+                        <p>New Messages</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon purple">✓</div>
+                    <div class="stat-details">
+                        <h3 id="hiredCount">2</h3>
+                        <p>Tutors Hired</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <section class="section">
+                <h2 class="section-heading">Quick Actions</h2>
+                <div class="quick-actions">
+                    <a href="post_tuition.html" class="action-card">
+                        <span class="action-icon">➕</span>
+                        <h3>Post New Tuition</h3>
+                        <p>Create a new tuition requirement</p>
+                    </a>
+                    <a href="#" class="action-card">
+                        <span class="action-icon">👥</span>
+                        <h3>View Interested Tutors</h3>
+                        <p>Check tutors who showed interest</p>
+                    </a>
+                    <a href="../messages.html" class="action-card">
+                        <span class="action-icon">💬</span>
+                        <h3>Messages</h3>
+                        <p>Reply to tutor inquiries</p>
+                    </a>
+                </div>
+            </section>
+
+            <!-- Active Posts -->
+            <section class="section">
+                <div class="section-header">
+                    <h2 class="section-heading">My Active Posts</h2>
+                    <a href="post_tuition.html" class="btn btn-primary btn-sm">Post New</a>
+                </div>
+
+                <div class="posts-grid">
+                    <!-- Post Card 1 -->
+                    <div class="post-card">
+                        <div class="post-header">
+                            <h3>Mathematics Tutor Needed</h3>
+                            <span class="status-badge active">Active</span>
+                        </div>
+                        <div class="post-details">
+                            <div class="detail-item">
+                                <span class="detail-icon">📚</span>
+                                <span>Class 10 • Mathematics</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-icon">📍</span>
+                                <span>Nasirabad, Chittagong</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-icon">💰</span>
+                                <span>৳8,000/month</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-icon">👥</span>
+                                <span>5 tutors interested</span>
+                            </div>
+                        </div>
+                        <div class="post-footer">
+                            <small>Posted 2 days ago</small>
+                            <div class="post-actions">
+                                <button class="btn btn-primary btn-sm view-interested-btn" data-id="1">
+                                    View Interested (5)
+                                </button>
+                                <button class="btn btn-secondary btn-sm">Edit</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Post Card 2 -->
+                    <div class="post-card">
+                        <div class="post-header">
+                            <h3>Physics Tutor for HSC</h3>
+                            <span class="status-badge active">Active</span>
+                        </div>
+                        <div class="post-details">
+                            <div class="detail-item">
+                                <span class="detail-icon">📚</span>
+                                <span>HSC 1st Year • Physics</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-icon">📍</span>
+                                <span>Agrabad, Chittagong</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-icon">💰</span>
+                                <span>৳10,000/month</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-icon">👥</span>
+                                <span>4 tutors interested</span>
+                            </div>
+                        </div>
+                        <div class="post-footer">
+                            <small>Posted 5 days ago</small>
+                            <div class="post-actions">
+                                <button class="btn btn-primary btn-sm view-interested-btn" data-id="2">
+                                    View Interested (4)
+                                </button>
+                                <button class="btn btn-secondary btn-sm">Edit</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Post Card 3 -->
+                    <div class="post-card">
+                        <div class="post-header">
+                            <h3>English Language Tutor</h3>
+                            <span class="status-badge active">Active</span>
+                        </div>
+                        <div class="post-details">
+                            <div class="detail-item">
+                                <span class="detail-icon">📚</span>
+                                <span>Class 8 • English</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-icon">📍</span>
+                                <span>Khulshi, Chittagong</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-icon">💰</span>
+                                <span>৳6,000/month</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-icon">👥</span>
+                                <span>3 tutors interested</span>
+                            </div>
+                        </div>
+                        <div class="post-footer">
+                            <small>Posted 1 week ago</small>
+                            <div class="post-actions">
+                                <button class="btn btn-primary btn-sm view-interested-btn" data-id="3">
+                                    View Interested (3)
+                                </button>
+                                <button class="btn btn-secondary btn-sm">Edit</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Interested Tutors Section -->
+            <section class="section">
+                <h2 class="section-heading">Recently Interested Tutors</h2>
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Tutor Name</th>
+                                <th>Department</th>
+                                <th>Post</th>
+                                <th>Applied</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="interestedTutorsList">
+                            <tr>
+                                <td>
+                                    <div class="table-user">
+                                        <div class="user-avatar-sm">AR</div>
+                                        <div>
+                                            <strong>Ahmed Rashid</strong>
+                                            <small>CSE, 3rd Year</small>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>CSE</td>
+                                <td>Mathematics - Class 10</td>
+                                <td>2 hours ago</td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <button class="btn btn-sm btn-success" title="Confirm">✓</button>
+                                        <button class="btn btn-sm btn-primary message-btn" data-name="Ahmed Rashid" title="Message">💬</button>
+                                        <button class="btn btn-sm btn-danger" title="Decline">✕</button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="table-user">
+                                        <div class="user-avatar-sm">SK</div>
+                                        <div>
+                                            <strong>Saima Khan</strong>
+                                            <small>EEE, 2nd Year</small>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>EEE</td>
+                                <td>Physics - HSC 1st Year</td>
+                                <td>5 hours ago</td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <button class="btn btn-sm btn-success" title="Confirm">✓</button>
+                                        <button class="btn btn-sm btn-primary message-btn" data-name="Saima Khan" title="Message">💬</button>
+                                        <button class="btn btn-sm btn-danger" title="Decline">✕</button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="table-user">
+                                        <div class="user-avatar-sm">MH</div>
+                                        <div>
+                                            <strong>Mahir Hasan</strong>
+                                            <small>ME, 4th Year</small>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>ME</td>
+                                <td>Mathematics - Class 10</td>
+                                <td>1 day ago</td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <button class="btn btn-sm btn-success" title="Confirm">✓</button>
+                                        <button class="btn btn-sm btn-primary message-btn" data-name="Mahir Hasan" title="Message">💬</button>
+                                        <button class="btn btn-sm btn-danger" title="Decline">✕</button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

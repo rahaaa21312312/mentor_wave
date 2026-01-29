@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile - Mentor Wave CUET</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="dashboard-layout">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h2>🎓 Mentor Wave</h2>
+            <button class="sidebar-toggle" id="sidebarToggle">✕</button>
+        </div>
+
+        <div class="sidebar-user">
+            <div class="user-avatar">T</div>
+            <div class="user-info">
+                <h3 id="userName">Loading...</h3>
+                <p id="userRole">Tutor</p>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="nav-item">
+                <span class="nav-icon">📊</span>
+                <span>Dashboard</span>
+            </a>
+            <a href="browse.html" class="nav-item">
+                <span class="nav-icon">🔍</span>
+                <span>Browse Tuitions</span>
+            </a>
+            <a href="profile.html" class="nav-item active">
+                <span class="nav-icon">👤</span>
+                <span>My Profile</span>
+            </a>
+            <a href="#" class="nav-item" id="messagesLink">
+                <span class="nav-icon">💬</span>
+                <span>Messages</span>
+                <span class="badge">3</span>
+            </a>
+            <a href="#" class="nav-item" id="logoutLink">
+                <span class="nav-icon">🚪</span>
+                <span>Logout</span>
+            </a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Top Bar -->
+        <header class="topbar">
+            <button class="menu-btn" id="menuBtn">☰</button>
+            <h1 class="page-title">My Profile</h1>
+            <div class="topbar-actions">
+                <button class="btn btn-primary btn-sm" id="editProfileBtn">Edit Profile</button>
+            </div>
+        </header>
+
+        <!-- Profile Content -->
+        <div class="dashboard-content">
+            <div class="profile-layout">
+                <!-- Profile Card -->
+                <div class="profile-card">
+                    <div class="profile-header">
+                        <div class="profile-avatar-large">
+                            <span>AB</span>
+                        </div>
+                        <div class="profile-header-info">
+                            <h2 id="profileName">Ahmed Bin Rashid</h2>
+                            <p class="profile-subtitle">Computer Science & Engineering</p>
+                            <p class="profile-id">Student ID: 1904XXX</p>
+                            <div class="profile-status">
+                                <span class="status-badge verified">✓ Verified</span>
+                                <span class="status-badge active">Active</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Personal Information -->
+                    <div class="profile-section">
+                        <h3 class="profile-section-title">Personal Information</h3>
+                        <div class="info-grid">
+                            <div class="info-item">
+                                <label>Email</label>
+                                <p id="profileEmail">ahmed.rashid@student.cuet.ac.bd</p>
+                            </div>
+                            <div class="info-item">
+                                <label>Phone</label>
+                                <p id="profilePhone">+880 1XXX-XXXXXX</p>
+                                <div class="privacy-toggle">
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" id="phoneVisibility">
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                    <span>Make visible to guardians</span>
+                                </div>
+                            </div>
+                            <div class="info-item">
+                                <label>Department</label>
+                                <p id="profileDept">Computer Science & Engineering</p>
+                            </div>
+                            <div class="info-item">
+                                <label>Gender</label>
+                                <p id="profileGender">Male</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Academic Information -->
+                    <div class="profile-section">
+                        <h3 class="profile-section-title">Academic Information</h3>
+                        <div class="info-grid">
+                            <div class="info-item">
+                                <label>Current Year</label>
+                                <p id="profileYear">3rd Year</p>
+                            </div>
+                            <div class="info-item">
+                                <label>CGPA</label>
+                                <p id="profileCGPA">3.85 / 4.00</p>
+                            </div>
+                            <div class="info-item">
+                                <label>SSC Result</label>
+                                <p id="profileSSC">GPA 5.00</p>
+                            </div>
+                            <div class="info-item">
+                                <label>HSC Result</label>
+                                <p id="profileHSC">GPA 5.00</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Teaching Preferences -->
+                    <div class="profile-section">
+                        <h3 class="profile-section-title">Teaching Preferences</h3>
+                        <div class="info-grid">
+                            <div class="info-item full-width">
+                                <label>Subjects I Can Teach</label>
+                                <div class="tag-list" id="profileSubjects">
+                                    <span class="tag">Mathematics</span>
+                                    <span class="tag">Physics</span>
+                                    <span class="tag">Chemistry</span>
+                                    <span class="tag">ICT</span>
+                                    <span class="tag">Higher Mathematics</span>
+                                </div>
+                            </div>
+                            <div class="info-item full-width">
+                                <label>Preferred Classes</label>
+                                <div class="tag-list" id="profileClasses">
+                                    <span class="tag">Class 9</span>
+                                    <span class="tag">Class 10</span>
+                                    <span class="tag">HSC 1st Year</span>
+                                    <span class="tag">HSC 2nd Year</span>
+                                </div>
+                            </div>
+                            <div class="info-item">
+                                <label>Expected Salary Range</label>
+                                <p id="profileSalary">৳7,000 - ৳12,000 per month</p>
+                            </div>
+                            <div class="info-item">
+                                <label>Preferred Areas</label>
+                                <p id="profileAreas">Nasirabad, Agrabad, Khulshi</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- About Me -->
+                    <div class="profile-section">
+                        <h3 class="profile-section-title">About Me</h3>
+                        <div class="info-item full-width">
+                            <p id="profileBio">
+                                I am a dedicated 3rd-year CSE student at CUET with a passion for teaching. 
+                                I have 2 years of tutoring experience and have helped several students 
+                                achieve excellent results in their board exams. I focus on building 
+                                strong fundamentals and problem-solving skills. My teaching approach 
+                                is student-centered, ensuring concepts are clear before moving forward.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Experience -->
+                    <div class="profile-section">
+                        <h3 class="profile-section-title">Teaching Experience</h3>
+                        <div class="experience-list">
+                            <div class="experience-item">
+                                <h4>Mathematics & Physics Tutor</h4>
+                                <p class="experience-details">2 students • Class 10 & HSC</p>
+                                <p class="experience-duration">Jan 2024 - Present</p>
+                            </div>
+                            <div class="experience-item">
+                                <h4>ICT Tutor</h4>
+                                <p class="experience-details">3 students • Class 9-10</p>
+                                <p class="experience-duration">Jun 2023 - Dec 2023</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sidebar Stats -->
+                <aside class="profile-sidebar">
+                    <!-- Profile Stats -->
+                    <div class="sidebar-card">
+                        <h3>Profile Stats</h3>
+                        <div class="profile-stats">
+                            <div class="profile-stat">
+                                <span class="stat-number">85%</span>
+                                <span class="stat-label">Profile Complete</span>
+                            </div>
+                            <div class="profile-stat">
+                                <span class="stat-number">28</span>
+                                <span class="stat-label">Profile Views</span>
+                            </div>
+                            <div class="profile-stat">
+                                <span class="stat-number">5</span>
+                                <span class="stat-label">Applications</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Privacy Settings -->
+                    <div class="sidebar-card">
+                        <h3>Privacy Settings</h3>
+                        <div class="privacy-settings">
+                            <div class="privacy-item">
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="emailVisibility" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                                <div class="privacy-label">
+                                    <span>Email Visible</span>
+                                    <small>Show email to guardians</small>
+                                </div>
+                            </div>
+                            <div class="privacy-item">
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="phoneVisibility2">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                                <div class="privacy-label">
+                                    <span>Phone Visible</span>
+                                    <small>Show phone to guardians</small>
+                                </div>
+                            </div>
+                            <div class="privacy-item">
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="profileActive" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                                <div class="privacy-label">
+                                    <span>Profile Active</span>
+                                    <small>Visible in search results</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Actions -->
+                    <div class="sidebar-card">
+                        <h3>Quick Actions</h3>
+                        <div class="quick-links">
+                            <a href="browse.html" class="quick-link">Browse Tuitions</a>
+                            <a href="#" class="quick-link">View Messages</a>
+                            <a href="#" class="quick-link">Download Resume</a>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </main>
+
+    <!-- Edit Profile Modal (Hidden by default) -->
+    <div id="editProfileModal" class="modal" style="display: none;">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h2>Edit Profile</h2>
+                <button class="modal-close" id="closeModal">×</button>
+            </div>
+            <div class="modal-body">
+                <form id="editProfileForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="editName">Full Name</label>
+                            <input type="text" id="editName" value="Ahmed Bin Rashid" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="editPhone">Phone Number</label>
+                            <input type="tel" id="editPhone" value="+880 1XXX-XXXXXX" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="editYear">Current Year</label>
+                            <select id="editYear">
+                                <option value="1">1st Year</option>
+                                <option value="2">2nd Year</option>
+                                <option value="3" selected>3rd Year</option>
+                                <option value="4">4th Year</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="editCGPA">CGPA</label>
+                            <input type="text" id="editCGPA" value="3.85" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="editBio">About Me</label>
+                        <textarea id="editBio" rows="4" required>I am a dedicated 3rd-year CSE student at CUET with a passion for teaching.</textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="editSalary">Expected Salary Range</label>
+                        <input type="text" id="editSalary" value="৳7,000 - ৳12,000 per month" required>
+                    </div>
+
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" id="cancelEdit">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Save Changes</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

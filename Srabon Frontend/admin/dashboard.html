@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Mentor Wave CUET</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="dashboard-layout">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h2>🎓 Mentor Wave</h2>
+            <button class="sidebar-toggle" id="sidebarToggle">✕</button>
+        </div>
+
+        <div class="sidebar-user">
+            <div class="user-avatar">A</div>
+            <div class="user-info">
+                <h3 id="userName">Admin</h3>
+                <p id="userRole">Administrator</p>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="nav-item active">
+                <span class="nav-icon">📊</span>
+                <span>Dashboard</span>
+            </a>
+            <a href="#" class="nav-item" id="verificationsLink">
+                <span class="nav-icon">✓</span>
+                <span>Verifications</span>
+                <span class="badge">8</span>
+            </a>
+            <a href="#" class="nav-item" id="tutorsLink">
+                <span class="nav-icon">👨‍🎓</span>
+                <span>All Tutors</span>
+            </a>
+            <a href="#" class="nav-item" id="guardiansLink">
+                <span class="nav-icon">👥</span>
+                <span>All Guardians</span>
+            </a>
+            <a href="#" class="nav-item" id="reportsLink">
+                <span class="nav-icon">⚠️</span>
+                <span>Reports</span>
+                <span class="badge">2</span>
+            </a>
+            <a href="#" class="nav-item" id="logoutLink">
+                <span class="nav-icon">🚪</span>
+                <span>Logout</span>
+            </a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Top Bar -->
+        <header class="topbar">
+            <button class="menu-btn" id="menuBtn">☰</button>
+            <h1 class="page-title">Admin Dashboard</h1>
+            <div class="topbar-actions">
+                <button class="icon-btn" title="Notifications">
+                    🔔
+                    <span class="notification-badge">10</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Dashboard Content -->
+        <div class="dashboard-content">
+            <!-- Welcome Banner -->
+            <div class="welcome-banner admin-banner">
+                <h2>Admin Control Panel</h2>
+                <p>Manage users, verifications, and platform activity</p>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="stats-grid stats-grid-4">
+                <div class="stat-card">
+                    <div class="stat-icon blue">👨‍🎓</div>
+                    <div class="stat-details">
+                        <h3 id="totalTutors">247</h3>
+                        <p>Total Tutors</p>
+                        <small class="stat-change positive">+12 this week</small>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon green">👥</div>
+                    <div class="stat-details">
+                        <h3 id="totalGuardians">189</h3>
+                        <p>Total Guardians</p>
+                        <small class="stat-change positive">+8 this week</small>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon orange">⏳</div>
+                    <div class="stat-details">
+                        <h3 id="pendingVerifications">8</h3>
+                        <p>Pending Verifications</p>
+                        <small class="stat-change">Needs attention</small>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon purple">📝</div>
+                    <div class="stat-details">
+                        <h3 id="activePosts">45</h3>
+                        <p>Active Posts</p>
+                        <small class="stat-change positive">+5 today</small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pending Verifications -->
+            <section class="section">
+                <div class="section-header">
+                    <h2 class="section-heading">Pending Tutor Verifications</h2>
+                    <span class="badge-count">8 pending</span>
+                </div>
+
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Tutor Details</th>
+                                <th>Student ID</th>
+                                <th>Department</th>
+                                <th>Email</th>
+                                <th>Registered</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="pendingVerificationsList">
+                            <tr>
+                                <td>
+                                    <div class="table-user">
+                                        <div class="user-avatar-sm">AR</div>
+                                        <div>
+                                            <strong>Ahmed Bin Rashid</strong>
+                                            <small>Male • 3rd Year</small>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>1904056</td>
+                                <td>CSE</td>
+                                <td>ahmed.rashid@student.cuet.ac.bd</td>
+                                <td>2 hours ago</td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <button class="btn btn-sm btn-success approve-btn" data-id="1" title="Approve">
+                                            ✓ Approve
+                                        </button>
+                                        <button class="btn btn-sm btn-danger reject-btn" data-id="1" title="Reject">
+                                            ✕ Reject
+                                        </button>
+                                        <button class="btn btn-sm btn-secondary view-btn" data-id="1" title="View Details">
+                                            👁️
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="table-user">
+                                        <div class="user-avatar-sm">SK</div>
+                                        <div>
+                                            <strong>Saima Khatun</strong>
+                                            <small>Female • 2nd Year</small>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>2004082</td>
+                                <td>EEE</td>
+                                <td>saima.khatun@student.cuet.ac.bd</td>
+                                <td>5 hours ago</td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <button class="btn btn-sm btn-success approve-btn" data-id="2">
+                                            ✓ Approve
+                                        </button>
+                                        <button class="btn btn-sm btn-danger reject-btn" data-id="2">
+                                            ✕ Reject
+                                        </button>
+                                        <button class="btn btn-sm btn-secondary view-btn" data-id="2">
+                                            👁️
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="table-user">
+                                        <div class="user-avatar-sm">MH</div>
+                                        <div>
+                                            <strong>Mahir Hasan</strong>
+                                            <small>Male • 4th Year</small>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>1804127</td>
+                                <td>ME</td>
+                                <td>mahir.hasan@student.cuet.ac.bd</td>
+                                <td>1 day ago</td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <button class="btn btn-sm btn-success approve-btn" data-id="3">
+                                            ✓ Approve
+                                        </button>
+                                        <button class="btn btn-sm btn-danger reject-btn" data-id="3">
+                                            ✕ Reject
+                                        </button>
+                                        <button class="btn btn-sm btn-secondary view-btn" data-id="3">
+                                            👁️
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Recent Activity -->
+            <section class="section">
+                <h2 class="section-heading">Recent Activity</h2>
+                <div class="activity-list">
+                    <div class="activity-item">
+                        <div class="activity-icon blue">👤</div>
+                        <div class="activity-details">
+                            <p><strong>New tutor registration</strong> - Ahmed Bin Rashid (CSE)</p>
+                            <small>2 hours ago</small>
+                        </div>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-icon green">✓</div>
+                        <div class="activity-details">
+                            <p><strong>Tutor verified</strong> - Fatima Rahman (EEE)</p>
+                            <small>3 hours ago</small>
+                        </div>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-icon purple">📝</div>
+                        <div class="activity-details">
+                            <p><strong>New tuition post</strong> - Mathematics tutor needed for Class 10</p>
+                            <small>4 hours ago</small>
+                        </div>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-icon orange">⚠️</div>
+                        <div class="activity-details">
+                            <p><strong>Report received</strong> - Inappropriate behavior complaint</p>
+                            <small>5 hours ago</small>
+                        </div>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-icon blue">👥</div>
+                        <div class="activity-details">
+                            <p><strong>New guardian registration</strong> - Kamal Ahmed</p>
+                            <small>6 hours ago</small>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Reports Management -->
+            <section class="section">
+                <div class="section-header">
+                    <h2 class="section-heading">Recent Reports</h2>
+                    <span class="badge-count">2 unresolved</span>
+                </div>
+
+                <div class="reports-grid">
+                    <div class="report-card">
+                        <div class="report-header">
+                            <span class="report-badge critical">Critical</span>
+                            <small>2 hours ago</small>
+                        </div>
+                        <h4>Inappropriate Communication</h4>
+                        <p>Guardian reported receiving inappropriate messages from tutor ID: 1904XXX</p>
+                        <div class="report-footer">
+                            <span class="report-meta">Reported by: Guardian #G1234</span>
+                            <div class="report-actions">
+                                <button class="btn btn-sm btn-primary">Investigate</button>
+                                <button class="btn btn-sm btn-danger">Suspend User</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="report-card">
+                        <div class="report-header">
+                            <span class="report-badge warning">Warning</span>
+                            <small>1 day ago</small>
+                        </div>
+                        <h4>Fake Credentials Suspected</h4>
+                        <p>Student ID verification failed for tutor. Email domain doesn't match CUET format.</p>
+                        <div class="report-footer">
+                            <span class="report-meta">Auto-detected by system</span>
+                            <div class="report-actions">
+                                <button class="btn btn-sm btn-primary">Review</button>
+                                <button class="btn btn-sm btn-secondary">Mark Resolved</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- System Stats -->
+            <section class="section">
+                <h2 class="section-heading">System Statistics</h2>
+                <div class="stats-row">
+                    <div class="stat-item-inline">
+                        <span class="stat-label">Total Users</span>
+                        <span class="stat-value">436</span>
+                    </div>
+                    <div class="stat-item-inline">
+                        <span class="stat-label">Active Sessions</span>
+                        <span class="stat-value">87</span>
+                    </div>
+                    <div class="stat-item-inline">
+                        <span class="stat-label">Tuitions Posted (Total)</span>
+                        <span class="stat-value">312</span>
+                    </div>
+                    <div class="stat-item-inline">
+                        <span class="stat-label">Successful Matches</span>
+                        <span class="stat-value">156</span>
+                    </div>
+                    <div class="stat-item-inline">
+                        <span class="stat-label">Success Rate</span>
+                        <span class="stat-value">50%</span>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- View Details Modal -->
+    <div id="viewDetailsModal" class="modal" style="display: none;">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h2>Tutor Verification Details</h2>
+                <button class="modal-close" id="closeModal">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="verification-details">
+                    <h3>Personal Information</h3>
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <label>Full Name</label>
+                            <p id="modalName">Ahmed Bin Rashid</p>
+                        </div>
+                        <div class="info-item">
+                            <label>Student ID</label>
+                            <p id="modalStudentId">1904056</p>
+                        </div>
+                        <div class="info-item">
+                            <label>Department</label>
+                            <p id="modalDept">Computer Science & Engineering</p>
+                        </div>
+                        <div class="info-item">
+                            <label>Email</label>
+                            <p id="modalEmail">ahmed.rashid@student.cuet.ac.bd</p>
+                        </div>
+                        <div class="info-item">
+                            <label>Phone</label>
+                            <p id="modalPhone">+880 1XXX-XXXXXX</p>
+                        </div>
+                        <div class="info-item">
+                            <label>Gender</label>
+                            <p id="modalGender">Male</p>
+                        </div>
+                    </div>
+
+                    <h3>Verification Status</h3>
+                    <div class="verification-checks">
+                        <div class="check-item">
+                            <span class="check-icon success">✓</span>
+                            <span>Email format validated</span>
+                        </div>
+                        <div class="check-item">
+                            <span class="check-icon success">✓</span>
+                            <span>Student ID format correct</span>
+                        </div>
+                        <div class="check-item">
+                            <span class="check-icon pending">⏳</span>
+                            <span>Manual verification pending</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="modalCancel">Close</button>
+                <button class="btn btn-danger" id="modalReject">Reject</button>
+                <button class="btn btn-success" id="modalApprove">Approve</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>
